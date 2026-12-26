@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Real Estate Listing App</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <h1>Dream Home</h1>
+    <nav>
+        <a href="#">Home</a>
+        <a href="#properties">Properties</a>
+        <a href="#add">Add Property</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h2>Find Your Dream Property</h2>
+    <p>Search, Buy and Rent Your Perfect Home</p>
+
+    <input type="text" id="search"
+        placeholder="Search location">
+
+    <button onclick="searchProperty()">Search</button>
+</section>
+
+<section id="properties">
+    <h2>Available Properties</h2>
+    <div id="propertyList" class="container"></div>
+</section>
+
+<section id="add">
+    <h2>Add New Property</h2>
+
+    <input id="name" placeholder="Property Name">
+    <input id="location" placeholder="Location">
+    <input id="price" type="number" placeholder="Price">
+    <input id="image" placeholder="Image URL">
+
+    <button onclick="addProperty()">Add Property</button>
+</section>
+
+<script src="script.js"></script>
+
+</body>
+</html>
