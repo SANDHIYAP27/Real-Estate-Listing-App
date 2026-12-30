@@ -1,48 +1,227 @@
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Real Estate Listing App</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-    <h1>Dream Home</h1>
+    <div class="logo">Dream Home</div>
     <nav>
-        <a href="#">Home</a>
+        <a href="#home">Home</a>
         <a href="#properties">Properties</a>
         <a href="#add">Add Property</a>
+        <a href="#favorites">Favourites</a>
+        <a href="#compare">Compare</a>
+        <a href="#enquiry">Enquiry</a>
     </nav>
 </header>
 
-<section class="hero">
-    <h2>Find Your Dream Property</h2>
+<section class="hero" id="home">
+    <h1>Find Your Dream Property</h1>
     <p>Search, Buy and Rent Your Perfect Home</p>
 
-    <input type="text" id="search"
-        placeholder="Search location">
+    <div class="search-box">
+        <input type="text" id="search"
+            placeholder="Search location or property">
 
-    <button onclick="searchProperty()">Search</button>
+        <select id="purpose">
+            <option value="">All</option>
+            <option value="buy">Buy</option>
+            <option value="rent">Rent</option>
+        </select>
+
+        <button onclick="searchProperty()">Search</button>
+    </div>
 </section>
 
-<section id="properties">
+<section class="section" id="properties">
     <h2>Available Properties</h2>
-    <div id="propertyList" class="container"></div>
+
+    <div class="filters">
+        <select id="filterType">
+            <option value="">All Types</option>
+            <option value="apartment">Apartment</option>
+            <option value="villa">Villa</option>
+            <option value="plot">Plot</option>
+            <option value="PG">PG</option>
+        </select>
+
+        <select id="filterBHK">
+            <option value="">All Bedrooms</option>
+            <option value="1">1 BHK</option>
+            <option value="2">2 BHK</option>
+            <option value="3">3 BHK</option>
+            <option value="4">4 BHK</option>
+        </select>
+
+        <input type="number" id="minPrice"
+            placeholder="Minimum price">
+
+        <input type="number" id="maxPrice"
+            placeholder="Maximum price">
+
+        <select id="filterFurnishing">
+            <option value="">All Furnishing</option>
+            <option value="fully">Fully Furnished</option>
+            <option value="semi">Semi Furnished</option>
+            <option value="unfurnished">Unfurnished</option>
+        </select>
+
+        <label>
+            <input type="checkbox" id="verifiedOnly">
+            Verified only
+        </label>
+
+        <button onclick="searchProperty()">Apply Filters</button>
+        <button onclick="clearFilters()">Clear All</button>
+    </div>
+
+    <div class="result-info">
+        <span id="resultCount">0 Properties Found</span>
+
+        <select id="sortBy" onchange="searchProperty()">
+            <option value="">Default Sorting</option>
+            <option value="priceAsc">Price: Low to High</option>
+            <option value="priceDesc">Price: High to Low</option>
+            <option value="newest">Newest</option>
+            <option value="sqft">Price per Sq.ft</option>
+        </select>
+    </div>
+
+    <div class="property-container" id="propertyList"></div>
 </section>
 
-<section id="add">
-    <h2>Add New Property</h2>
-
-    <input id="name" placeholder="Property Name">
-    <input id="location" placeholder="Location">
-    <input id="price" type="number" placeholder="Price">
-    <input id="image" placeholder="Image URL">
-
-    <button onclick="addProperty()">Add Property</button>
+<section class="section" id="favorites">
+    <h2>Favourite Properties</h2>
+    <button onclick="showFavourites()">View Favourites</button>
+    <div id="favoriteList" class="property-container"></div>
 </section>
+
+<section class="section" id="compare">
+    <h2>Compare Properties</h2>
+    <p>Select up to four properties using the Compare button.</p>
+    <button onclick="compareProperties()">Compare Now</button>
+    <div id="compareResult"></div>
+</section>
+
+<section class="section" id="emi">
+    <h2>Home Loan EMI Calculator</h2>
+
+    <div class="form-box">
+        <label>Property Price (₹)</label>
+        <input type="number" id="emiPrice" value="5000000">
+
+        <label>Down Payment (%)</label>
+        <input type="number" id="downPayment"
+            value="20" min="0" max="100">
+
+        <label>Interest Rate (%)</label>
+        <input type="number" id="interestRate"
+            value="8.5" step="0.1">
+
+        <label>Loan Tenure (Years)</label>
+        <input type="number" id="tenure" value="20">
+
+        <button onclick="showEMI()">Calculate EMI</button>
+
+        <div id="emiResult"></div>
+    </div>
+</section>
+
+<section class="section" id="enquiry">
+    <h2>Property Enquiry Form</h2>
+
+    <form id="enquiryForm" class="form-box"
+        onsubmit="submitEnquiry(event)">
+
+        <label>Property ID</label>
+        <input type="text" id="listingId"
+            placeholder="Enter property ID" required>
+
+        <label>Name</label>
+        <input type="text" id="name"
+            placeholder="Enter your name" required>
+
+        <label>Phone Number</label>
+        <input type="tel" id="phone"
+            placeholder="10 digit phone number" required>
+
+        <label>Email</label>
+        <input type="email" id="email"
+            placeholder="Enter email" required>
+
+        <label>Message</label>
+        <textarea id="message"
+            placeholder="Enter your enquiry" required></textarea>
+
+        <label>Preferred Contact Time</label>
+        <select id="contactTime">
+            <option>Morning</option>
+            <option>Afternoon</option>
+            <option>Evening</option>
+        </select>
+
+        <button type="submit">Submit Enquiry</button>
+    </form>
+
+    <h3>Enquiry History</h3>
+    <button onclick="showEnquiries()">View History</button>
+    <div id="enquiryHistory"></div>
+</section>
+
+<section class="section" id="add">
+    <h2>List Your Property</h2>
+
+    <form id="addPropertyForm" class="form-box"
+        onsubmit="addProperty(event)">
+
+        <label>Property Name</label>
+        <input type="text" id="propertyName"
+            placeholder="Property Name" required>
+
+        <label>Location</label>
+        <input type="text" id="location"
+            placeholder="Location" required>
+
+        <label>Price (₹)</label>
+        <input type="number" id="price"
+            placeholder="Property Price" required>
+
+        <label>Property Purpose</label>
+        <select id="propertyPurpose">
+            <option value="buy">Buy</option>
+            <option value="rent">Rent</option>
+        </select>
+
+        <label>BHK</label>
+        <input type="number" id="bhk"
+            min="1" placeholder="Number of bedrooms" required>
+
+        <label>Area (sq.ft)</label>
+        <input type="number" id="area"
+            placeholder="Property Area" required>
+
+        <label>Property Image</label>
+        <input type="file" id="propertyImage"
+            accept="image/*">
+
+        <button type="submit">Add Property</button>
+    </form>
+</section>
+
+<footer>
+    <h3>Dream Home – Real Estate Listing App</h3>
+    <p>Find your perfect home with ease.</p>
+    <p>Developed by: Sandhiya P</p>
+    <p>B.Sc. Computer Science | K.G. College of Arts and Science</p>
+    <p>All property listings are fictional demo data.</p>
+</footer>
 
 <script src="script.js"></script>
-
 </body>
 </html>
